@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Carian ID Delima — SMK Kanowit</title>
+<title>Portal Rasmi — SMK Kanowit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -53,7 +53,7 @@
   header{
     text-align:center;
     max-width:580px;
-    margin-bottom:40px;
+    margin-bottom:30px;
   }
   .eyebrow{
     display:inline-flex;
@@ -102,6 +102,35 @@
     letter-spacing:0.04em;
   }
 
+  /* Nav Toggle Mode */
+  .mode-switch {
+    display: flex;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px;
+    margin-bottom: 25px;
+    width: 100%;
+    max-width: 340px;
+  }
+  .mode-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-mid);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 10px 0;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .mode-btn.active {
+    background: var(--grad);
+    color: var(--ink);
+  }
+
   main{width:100%;max-width:560px;}
 
   .search-card{
@@ -133,43 +162,47 @@
     color:var(--text-mid);
     margin-bottom:11px;
   }
+  .input-group { margin-bottom: 16px; }
+  .input-group:last-of-type { margin-bottom: 20px; }
+  
   .input-row{
     display:flex;
     gap:10px;
   }
-  input#icInput{
-    flex:1;
+  input.form-input{
+    width: 100%;
     background:var(--ink);
     border:1.5px solid var(--line);
     border-radius:13px;
     padding:16px 18px;
     color:var(--text-hi);
     font-family:'Space Mono', monospace;
-    font-size:19px;
-    letter-spacing:0.06em;
+    font-size:17px;
+    letter-spacing:0.04em;
     outline:none;
     transition:border-color .15s ease, box-shadow .15s ease;
   }
-  input#icInput::placeholder{color:var(--text-low); letter-spacing:0.04em;}
-  input#icInput:focus{
+  input.form-input::placeholder{color:var(--text-low); letter-spacing:0.02em;}
+  input.form-input:focus{
     border-color:var(--blue-soft);
     box-shadow:0 0 0 4px rgba(46,107,255,0.18);
   }
-  button#searchBtn{
+  button.action-btn{
+    width: 100%;
     background:var(--grad);
     color:#0A1128;
     border:none;
     border-radius:13px;
-    padding:0 26px;
+    padding:16px;
     font-family:'Unbounded', sans-serif;
     font-weight:600;
     font-size:14.5px;
     cursor:pointer;
     transition:transform .12s ease, filter .15s ease;
   }
-  button#searchBtn:hover{filter:brightness(1.08); transform:translateY(-1px);}
-  button#searchBtn:active{transform:translateY(0);}
-  button#searchBtn:focus-visible, input#icInput:focus-visible{outline:2px solid var(--yellow); outline-offset:2px;}
+  button.action-btn:hover{filter:brightness(1.08); transform:translateY(-1px);}
+  button.action-btn:active{transform:translateY(0);}
+  button.action-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
   .hint{
     margin-top:13px;
@@ -355,6 +388,9 @@
     letter-spacing:0.03em;
   }
 
+  .section-form { display: none; }
+  .section-form.active { display: block; }
+
   @media (prefers-reduced-motion: reduce){
     *{animation:none !important; transition:none !important;}
   }
@@ -378,67 +414,117 @@
 </svg>
 
 <header>
-  <div class="eyebrow">Carian Murid</div>
-  <h1>Carian ID <span class="grad-text">Delima</span></h1>
-  <p class="sub">Masukkan Nombor Kad Pengenalan murid untuk memaparkan nama, kelas dan butiran ID Delima (e-mel &amp; kata laluan).</p>
+  <div class="eyebrow" id="eyebrowText">Carian Murid</div>
+  <h1 id="mainTitle">Carian ID <span class="grad-text">Delima</span></h1>
+  <p class="sub" id="subText">Masukkan Nombor Kad Pengenalan murid untuk memaparkan nama, kelas dan butiran ID Delima (e-mel &amp; kata laluan).</p>
   <div class="school">SEKOLAH MENENGAH KEBANGSAAN KANOWIT</div>
 </header>
 
 <main>
-  <div class="search-card">
-    <label for="icInput">Nombor Kad Pengenalan</label>
-    <div class="input-row">
-      <input id="icInput" type="text" inputmode="numeric" placeholder="cth. 131014130659" maxlength="20" autocomplete="off" disabled>
-      <button id="searchBtn" disabled>Memuatkan...</button>
+  <!-- Butang Tukar Mod (Mode Switcher) -->
+  <div class="mode-switch">
+    <button class="mode-btn active" id="btnModeMurid" onclick="switchMode('murid')">Carian Murid</button>
+    <button class="mode-btn" id="btnModeGuru" onclick="switchMode('guru')">Log Masuk Guru</button>
+  </div>
+
+  <!-- SEKSYEN 1: CARIAN MURID -->
+  <div id="sectionMurid" class="section-form active">
+    <div class="search-card">
+      <label for="icInput">Nombor Kad Pengenalan</label>
+      <div class="input-row">
+        <input id="icInput" class="form-input" type="text" inputmode="numeric" placeholder="cth. 131014130659" maxlength="20" autocomplete="off" disabled>
+        <button id="searchBtn" class="action-btn" style="width:auto; padding:0 26px;" disabled>Cari</button>
+      </div>
+      <div class="hint" id="statusHint">Sedang memuat turun data dari pangkalan data sekolah...</div>
     </div>
-    <div class="hint" id="statusHint">Sedang memuat turun data dari pangkalan data sekolah...</div>
-  </div>
 
-  <div class="not-found" id="notFound">
-    <strong>Tiada rekod dijumpai.</strong><br>
-    Sila semak semula Nombor Kad Pengenalan yang dimasukkan, atau hubungi pejabat sekolah.
-  </div>
+    <div class="not-found" id="notFound">
+      <strong>Tiada rekod dijumpai.</strong><br>
+      Sila semak semula Nombor Kad Pengenalan yang dimasukkan, atau hubungi pejabat sekolah.
+    </div>
 
-  <div class="result" id="result">
-    <div class="result-card">
-      <div class="result-head">
-        <div class="avatar" id="avatarInit">--</div>
-        <div class="who">
-          <div class="name" id="outNama">—</div>
-          <div class="kelas" id="outKelas">—</div>
+    <div class="result" id="result">
+      <div class="result-card">
+        <div class="result-head">
+          <div class="avatar" id="avatarInit">--</div>
+          <div class="who">
+            <div class="name" id="outNama">—</div>
+            <div class="kelas" id="outKelas">—</div>
+          </div>
+        </div>
+        <div class="fields">
+          <div class="field ic">
+            <div>
+              <div class="k">No. Kad Pengenalan</div>
+              <div class="v" id="outIC">—</div>
+            </div>
+          </div>
+
+          <div class="delima-block">
+            <div class="delima-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 22 8 12 22 2 8Z"/></svg>
+              BUTIRAN ID DELIMA
+            </div>
+            <div class="delima-field">
+              <div>
+                <div class="k">E-mel</div>
+                <div class="v" id="outEmail">—</div>
+              </div>
+              <button class="copy-btn" data-copy="email">Salin</button>
+            </div>
+            <div class="delima-field pw-row">
+              <div>
+                <div class="k">Kata Laluan</div>
+                <div class="v-wrap">
+                  <div class="v" id="outPassword">••••••••</div>
+                  <button class="toggle-btn" id="pwToggle" aria-label="Tunjuk kata laluan">
+                    <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+              <button class="copy-btn" data-copy="password">Salin</button>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="fields">
-        <div class="field ic">
-          <div>
-            <div class="k">No. Kad Pengenalan</div>
-            <div class="v" id="outIC">—</div>
+    </div>
+  </div>
+
+  <!-- SEKSYEN 2: LOG MASUK GURU -->
+  <div id="sectionGuru" class="section-form">
+    <div class="search-card">
+      <div class="input-group">
+        <label for="usernameInput">Username Guru</label>
+        <input id="usernameInput" class="form-input" type="text" placeholder="Masukkan username" autocomplete="off">
+      </div>
+      <div class="input-group">
+        <label for="passwordInput">Kata Laluan (Password)</label>
+        <input id="passwordInput" class="form-input" type="password" placeholder="Masukkan kata laluan" autocomplete="off">
+      </div>
+      <button id="loginGuruBtn" class="action-btn" disabled>Log Masuk</button>
+      <div class="hint" id="guruStatusHint">Sila masukkan maklumat akaun guru anda.</div>
+    </div>
+
+    <div class="not-found" id="guruNotFound">
+      <strong>Log Masuk Gagal.</strong><br>
+      Username atau Kata Laluan yang anda masukkan tidak sepadan.
+    </div>
+
+    <div class="result" id="guruResult">
+      <div class="result-card">
+        <div class="result-head">
+          <div class="avatar" id="guruAvatarInit">--</div>
+          <div class="who">
+            <div class="name" id="guruOutNama">—</div>
+            <div class="kelas" id="guruOutJawatan">Guru / Staf</div>
           </div>
         </div>
-
-        <div class="delima-block">
-          <div class="delima-title">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 22 8 12 22 2 8Z"/></svg>
-            BUTIRAN ID DELIMA
-          </div>
-          <div class="delima-field">
+        <div class="fields">
+          <div class="field">
             <div>
-              <div class="k">E-mel</div>
-              <div class="v" id="outEmail">—</div>
+              <div class="k">Status</div>
+              <div class="v" style="color: var(--teal);">Berjaya Log Masuk</div>
             </div>
-            <button class="copy-btn" data-copy="email">Salin</button>
-          </div>
-          <div class="delima-field pw-row">
-            <div>
-              <div class="k">Kata Laluan</div>
-              <div class="v-wrap">
-                <div class="v" id="outPassword">••••••••</div>
-                <button class="toggle-btn" id="pwToggle" aria-label="Tunjuk kata laluan">
-                  <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                </button>
-              </div>
-            </div>
-            <button class="copy-btn" data-copy="password">Salin</button>
           </div>
         </div>
       </div>
@@ -446,10 +532,11 @@
   </div>
 </main>
 
-<footer>Data dalaman sekolah &middot; Sila rahsiakan kata laluan murid</footer>
+<footer>Data dalaman sekolah &middot; Sila rahsiakan maklumat akaun sekolah</footer>
 
 <script>
 let byIC = {};
+let byGuru = {};
 
 const icInput = document.getElementById('icInput');
 const searchBtn = document.getElementById('searchBtn');
@@ -457,32 +544,99 @@ const statusHint = document.getElementById('statusHint');
 const resultEl = document.getElementById('result');
 const notFoundEl = document.getElementById('notFound');
 
-const outNama = document.getElementById('outNama');
-const outKelas = document.getElementById('outKelas');
-const outIC = document.getElementById('outIC');
-const outEmail = document.getElementById('outEmail');
-const outPassword = document.getElementById('outPassword');
-const avatarInit = document.getElementById('avatarInit');
-const pwToggle = document.getElementById('pwToggle');
+const usernameInput = document.getElementById('usernameInput');
+const passwordInput = document.getElementById('passwordInput');
+const loginGuruBtn = document.getElementById('loginGuruBtn');
+const guruStatusHint = document.getElementById('guruStatusHint');
+const guruNotFound = document.getElementById('guruNotFound');
+const guruResult = document.getElementById('guruResult');
+const guruOutNama = document.getElementById('guruOutNama');
+const guruAvatarInit = document.getElementById('guruAvatarInit');
+
+const eyebrowText = document.getElementById('eyebrowText');
+const mainTitle = document.getElementById('mainTitle');
+const subText = document.getElementById('subText');
 
 let currentPassword = '';
 let pwVisible = false;
 
+// Fungsi menukar paparan Mod Murid / Mod Guru
+function switchMode(mode) {
+  const btnMurid = document.getElementById('btnModeMurid');
+  const btnGuru = document.getElementById('btnModeGuru');
+  const secMurid = document.getElementById('sectionMurid');
+  const secGuru = document.getElementById('sectionGuru');
+
+  if (mode === 'murid') {
+    btnMurid.classList.add('active');
+    btnGuru.classList.remove('active');
+    secMurid.classList.add('active');
+    secGuru.classList.remove('active');
+    eyebrowText.textContent = "Carian Murid";
+    mainTitle.innerHTML = 'Carian ID <span class="grad-text">Delima</span>';
+    subText.textContent = "Masukkan Nombor Kad Pengenalan murid untuk memaparkan nama, kelas dan butiran ID Delima (e-mel & kata laluan).";
+  } else {
+    btnGuru.classList.add('active');
+    btnMurid.classList.remove('active');
+    secGuru.classList.add('active');
+    secMurid.classList.remove('active');
+    eyebrowText.textContent = "Portal Guru";
+    mainTitle.innerHTML = 'Log Masuk <span class="grad-text">Guru</span>';
+    subText.textContent = "Sila masukkan Username dan Password anda untuk pengesahan akses sistem.";
+  }
+}
+
+function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  
+  // 1. Ambil data murid (andaikan tab pertama atau sesuaikan nama tab)
+  var sheetMurid = ss.getSheets()[0]; 
+  var dataMurid = getDataFromSheet(sheetMurid);
+  
+  // 2. Ambil data guru dari tab "Data Guru"
+  var sheetGuru = ss.getSheetByName("Data Guru");
+  var dataGuru = sheetGuru ? getDataFromSheet(sheetGuru) : [];
+  
+  var outputObj = {
+    murid: dataMurid,
+    guru: dataGuru
+  };
+  
+  return ContentService.createTextOutput(JSON.stringify(outputObj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function getDataFromSheet(sheet) {
+  var rows = sheet.getDataRange().getValues();
+  if (rows.length < 2) return [];
+  var headers = rows[0].map(function(h) { return h.trim().toLowerCase(); });
+  
+  var data = [];
+  for (var i = 1; i < rows.length; i++) {
+    var row = rows[i];
+    var obj = {};
+    for (var j = 0; j < headers.length; j++) {
+      obj[headers[j]] = row[j] !== undefined ? row[j].toString().trim() : "";
+    }
+    data.push(obj);
+  }
+  return data;
+}
+
+// Muat turun data dari Google Apps Script (Murid & Guru)
 async function loadSheetData() {
-  // Gantikan URL di bawah dengan URL Web App Google Apps Script anda
-  const webAppUrl = 'https://script.google.com/macros/s/AKfycbz4ZjUZfweCBS99CMjyFOnjpHwnSMGHYMNcWclUpGg1qFITaWj9U-L9JT_tuA6sX25A/exec';
+  const webAppUrl = 'https://script.google.com/macros/s/AKfycbw3AGIcNVUWLZPLn_83bEAxACGvb0GeIeI0NsJr6oZXumYZrKD8RlsGx__6Ec8zHDFp/exec'; // Gantikan dengan URL Apps Script anda
 
   try {
     const response = await fetch(webAppUrl);
     if (!response.ok) throw new Error('Gagal memuat turun data.');
-    const studentsArray = await response.json();
+    const resJson = await response.json();
     
-    if (!Array.isArray(studentsArray) || studentsArray.length === 0) {
-      throw new Error('Data kosong atau tidak sah.');
-    }
+    const studentsArray = resJson.murid || [];
+    const gurusArray = resJson.guru || [];
 
+    // Proses Data Murid
     for (let s of studentsArray) {
-      // Pastikan nama lajur Google Sheet anda sepadan (nama, email, ic, kelas, password)
       const ic = s.ic ? s.ic.replace(/[\s-]/g,'') : '';
       if (ic) {
         byIC[ic] = {
@@ -495,14 +649,33 @@ async function loadSheetData() {
       }
     }
 
+    // Proses Data Guru (Semak column 'username' dan 'password')
+    for (let g of gurusArray) {
+      const uname = g.username ? g.username.trim().toLowerCase() : '';
+      const pass = g.password ? g.password.trim() : '';
+      if (uname) {
+        byGuru[uname] = {
+          nama: g.nama || g.username || 'Guru',
+          password: pass
+        };
+      }
+    }
+
+    // Aktifkan borang carian murid
     icInput.disabled = false;
     searchBtn.disabled = false;
     searchBtn.textContent = 'Cari';
     statusHint.textContent = 'Boleh taip dengan atau tanpa sengkang ( - ). Tekan Enter untuk cari.';
+
+    // Aktifkan borang log masuk guru
+    loginGuruBtn.disabled = false;
+    guruStatusHint.textContent = 'Sistem sedia digunakan. Sila log masuk.';
   } catch (error) {
     console.error(error);
-    statusHint.textContent = 'Ralat: Gagal memuat data daripada pelayan. Sila cuba semula.';
+    statusHint.textContent = 'Ralat: Gagal memuat data daripada pelayan.';
     statusHint.style.color = 'var(--danger)';
+    guruStatusHint.textContent = 'Ralat: Gagal memuat data.';
+    guruStatusHint.style.color = 'var(--danger)';
   }
 }
 
@@ -514,6 +687,7 @@ function initials(name){
   return (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
 }
 
+// Carian Murid
 function doSearch(){
   const raw = icInput.value.trim().replace(/[\s-]/g,'');
   notFoundEl.classList.remove('show');
@@ -543,6 +717,33 @@ function doSearch(){
 searchBtn.addEventListener('click', doSearch);
 icInput.addEventListener('keydown', (e) => {
   if(e.key === 'Enter') doSearch();
+});
+
+// Log Masuk Guru
+function doGuruLogin(){
+  const uname = usernameInput.value.trim().toLowerCase();
+  const pass = passwordInput.value.trim();
+
+  guruNotFound.classList.remove('show');
+  guruResult.classList.remove('show');
+
+  if(!uname || !pass) return;
+
+  const guru = byGuru[uname];
+
+  if(!guru || guru.password !== pass){
+    guruNotFound.classList.add('show');
+    return;
+  }
+
+  guruOutNama.textContent = guru.nama;
+  guruAvatarInit.textContent = initials(guru.nama);
+  guruResult.classList.add('show');
+}
+
+loginGuruBtn.addEventListener('click', doGuruLogin);
+passwordInput.addEventListener('keydown', (e) => {
+  if(e.key === 'Enter') doGuruLogin();
 });
 
 pwToggle.addEventListener('click', () => {
