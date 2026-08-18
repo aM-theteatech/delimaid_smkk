@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carian ID Delima — SMK Kanowit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A1128;
+    --ink-2:#0F1A38;
+    --surface:#131F42;
+    --surface-2:#1A2A54;
+    --line:#2C3D6B;
+    --blue:#2E6BFF;
+    --blue-soft:#6C9BFF;
+    --yellow:#FFCB3D;
+    --yellow-soft:#FFE08A;
+    --grad: linear-gradient(120deg, var(--blue) 0%, #6C6CFF 45%, var(--yellow) 100%);
+    --grad-soft: linear-gradient(120deg, rgba(46,107,255,0.16), rgba(255,203,61,0.16));
+    --teal:#33C2A4;
+    --text-hi:#F5F7FF;
+    --text-mid:#B7C1E0;
+    --text-low:#6E7BA6;
+    --danger:#FF6B5B;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 640px at 12% -12%, rgba(46,107,255,0.30), transparent 58%),
+      radial-gradient(1000px 560px at 105% 8%, rgba(255,203,61,0.22), transparent 55%),
+      radial-gradient(800px 500px at 50% 110%, rgba(108,108,255,0.16), transparent 60%),
+      var(--ink);
+    color:var(--text-hi);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:56px 20px 80px;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  .gem-mark{
+    width:50px;height:50px;margin-bottom:22px;
+    filter:drop-shadow(0 8px 22px rgba(46,107,255,0.45));
+  }
+
+  header{
+    text-align:center;
+    max-width:580px;
+    margin-bottom:40px;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Space Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--yellow-soft);
+    margin-bottom:16px;
+    padding:6px 14px;
+    border:1px solid rgba(255,203,61,0.35);
+    border-radius:999px;
+    background:rgba(255,203,61,0.06);
+  }
+  .eyebrow::before{
+    content:"";
+    width:6px;height:6px;border-radius:50%;
+    background:var(--grad);
+  }
+  h1{
+    font-family:'Unbounded', sans-serif;
+    font-weight:700;
+    font-size:clamp(30px,5.4vw,44px);
+    line-height:1.14;
+    margin:0 0 14px;
+    letter-spacing:-0.01em;
+  }
+  h1 .grad-text{
+    background:var(--grad);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .sub{
+    color:var(--text-mid);
+    font-size:15.5px;
+    line-height:1.65;
+  }
+  .school{
+    color:var(--text-low);
+    font-size:12.5px;
+    margin-top:12px;
+    font-family:'Space Mono', monospace;
+    letter-spacing:0.04em;
+  }
+
+  main{width:100%;max-width:560px;}
+
+  .search-card{
+    position:relative;
+    background:linear-gradient(180deg, var(--surface), var(--surface-2));
+    border-radius:20px;
+    padding:28px;
+    box-shadow:0 24px 70px -24px rgba(0,0,0,0.7);
+  }
+  .search-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:20px;
+    padding:1.5px;
+    background:var(--grad);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+    opacity:0.55;
+    pointer-events:none;
+  }
+  label{
+    display:block;
+    font-family:'Space Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--text-mid);
+    margin-bottom:11px;
+  }
+  .input-row{
+    display:flex;
+    gap:10px;
+  }
+  input#icInput{
+    flex:1;
+    background:var(--ink);
+    border:1.5px solid var(--line);
+    border-radius:13px;
+    padding:16px 18px;
+    color:var(--text-hi);
+    font-family:'Space Mono', monospace;
+    font-size:19px;
+    letter-spacing:0.06em;
+    outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  input#icInput::placeholder{color:var(--text-low); letter-spacing:0.04em;}
+  input#icInput:focus{
+    border-color:var(--blue-soft);
+    box-shadow:0 0 0 4px rgba(46,107,255,0.18);
+  }
+  button#searchBtn{
+    background:var(--grad);
+    color:#0A1128;
+    border:none;
+    border-radius:13px;
+    padding:0 26px;
+    font-family:'Unbounded', sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    cursor:pointer;
+    transition:transform .12s ease, filter .15s ease;
+  }
+  button#searchBtn:hover{filter:brightness(1.08); transform:translateY(-1px);}
+  button#searchBtn:active{transform:translateY(0);}
+  button#searchBtn:focus-visible, input#icInput:focus-visible{outline:2px solid var(--yellow); outline-offset:2px;}
+
+  .hint{
+    margin-top:13px;
+    font-size:12.5px;
+    color:var(--text-low);
+  }
+
+  .result{
+    margin-top:26px;
+    display:none;
+  }
+  .result.show{display:block; animation:rise .35s ease;}
+  @keyframes rise{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .result-card{
+    position:relative;
+    background:var(--surface);
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .result-head{
+    padding:24px 26px 20px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    gap:16px;
+    background:var(--grad-soft);
+  }
+  .avatar{
+    width:54px;height:54px;flex:none;
+    border-radius:15px;
+    background:var(--grad);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Unbounded', sans-serif;
+    font-weight:700;
+    font-size:19px;
+    color:#0A1128;
+  }
+  .who .name{
+    font-family:'Unbounded', sans-serif;
+    font-weight:600;
+    font-size:18.5px;
+    line-height:1.3;
+  }
+  .who .kelas{
+    color:var(--yellow-soft);
+    font-family:'Space Mono', monospace;
+    font-size:12.5px;
+    margin-top:5px;
+    letter-spacing:0.03em;
+  }
+
+  .fields{padding:20px 26px 26px; display:flex; flex-direction:column; gap:14px;}
+  .field{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    background:var(--ink);
+    border:1px solid var(--line);
+    border-radius:13px;
+    padding:14px 16px;
+  }
+  .field .k{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.09em;
+    text-transform:uppercase;
+    color:var(--text-low);
+    margin-bottom:5px;
+  }
+  .field .v{
+    font-size:15px;
+    font-weight:500;
+    word-break:break-all;
+  }
+  .field.ic .v{font-family:'Space Mono', monospace; letter-spacing:0.03em;}
+
+  .delima-block{
+    margin-top:4px;
+    position:relative;
+    border-radius:15px;
+    padding:18px;
+    background:linear-gradient(160deg, rgba(46,107,255,0.14), rgba(255,203,61,0.10));
+  }
+  .delima-block::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:15px;
+    padding:1.5px;
+    background:var(--grad);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+    opacity:0.65;
+    pointer-events:none;
+  }
+  .delima-title{
+    display:flex;align-items:center;gap:8px;
+    font-family:'Unbounded', sans-serif;
+    font-weight:600;
+    font-size:13px;
+    color:var(--yellow-soft);
+    letter-spacing:0.03em;
+    margin-bottom:15px;
+  }
+  .delima-title svg{width:15px;height:15px; color:var(--blue-soft);}
+  .delima-field{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:12px 0;
+    border-top:1px solid rgba(255,255,255,0.08);
+  }
+  .delima-field:first-of-type{border-top:none; padding-top:0;}
+  .delima-field .k{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.09em;
+    text-transform:uppercase;
+    color:var(--text-low);
+  }
+  .delima-field .v{
+    font-family:'Space Mono', monospace;
+    font-size:16.5px;
+    font-weight:700;
+    color:var(--text-hi);
+    letter-spacing:0.02em;
+  }
+  .copy-btn{
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    color:var(--text-mid);
+    border-radius:9px;
+    padding:6px 11px;
+    font-size:11.5px;
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:600;
+    cursor:pointer;
+    transition:all .15s ease;
+    white-space:nowrap;
+  }
+  .copy-btn:hover{border-color:var(--yellow); color:var(--yellow-soft);}
+  .copy-btn.copied{border-color:var(--teal); color:var(--teal);}
+
+  .pw-row .v-wrap{display:flex;align-items:center;gap:8px;}
+  .toggle-btn{
+    background:none;
+    border:none;
+    color:var(--text-low);
+    cursor:pointer;
+    padding:2px;
+    display:flex;
+  }
+  .toggle-btn:hover{color:var(--yellow-soft);}
+  .toggle-btn svg{width:17px;height:17px;}
+
+  .not-found{
+    margin-top:26px;
+    padding:22px 24px;
+    border-radius:16px;
+    display:none;
+    font-size:14px;
+    line-height:1.6;
+    border:1px solid rgba(255,107,91,0.4);
+    background:rgba(255,107,91,0.08);
+    color:#FFC1B7;
+  }
+  .not-found.show{display:block; animation:rise .35s ease;}
+  .not-found strong{color:var(--text-hi); font-family:'Unbounded',sans-serif; font-weight:600;}
+
+  footer{
+    margin-top:52px;
+    text-align:center;
+    color:var(--text-low);
+    font-size:12px;
+    font-family:'Space Mono', monospace;
+    letter-spacing:0.03em;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<svg class="gem-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="24,3 40,16 24,45 8,16" fill="url(#gemgrad)" stroke="#FFE08A" stroke-width="1"/>
+  <polygon points="24,3 40,16 32,16" fill="rgba(255,255,255,0.30)"/>
+  <polygon points="24,3 8,16 16,16" fill="rgba(255,255,255,0.14)"/>
+  <polyline points="16,16 24,45 32,16" fill="none" stroke="rgba(10,17,40,0.4)" stroke-width="0.7"/>
+  <polyline points="8,16 40,16" fill="none" stroke="rgba(10,17,40,0.4)" stroke-width="0.7"/>
+  <defs>
+    <linearGradient id="gemgrad" x1="8" y1="3" x2="40" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2E6BFF"/>
+      <stop offset="0.55" stop-color="#6C6CFF"/>
+      <stop offset="1" stop-color="#FFCB3D"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header>
+  <div class="eyebrow">Carian Murid</div>
+  <h1>Carian ID <span class="grad-text">Delima</span></h1>
+  <p class="sub">Masukkan Nombor Kad Pengenalan murid untuk memaparkan nama, kelas dan butiran ID Delima (e-mel &amp; kata laluan).</p>
+  <div class="school">SEKOLAH MENENGAH KEBANGSAAN KANOWIT</div>
+</header>
+
+<main>
+  <div class="search-card">
+    <label for="icInput">Nombor Kad Pengenalan</label>
+    <div class="input-row">
+      <input id="icInput" type="text" inputmode="numeric" placeholder="cth. 131014130659" maxlength="20" autocomplete="off" disabled>
+      <button id="searchBtn" disabled>Memuatkan...</button>
+    </div>
+    <div class="hint" id="statusHint">Sedang memuat turun data dari pangkalan data sekolah...</div>
+  </div>
+
+  <div class="not-found" id="notFound">
+    <strong>Tiada rekod dijumpai.</strong><br>
+    Sila semak semula Nombor Kad Pengenalan yang dimasukkan, atau hubungi pejabat sekolah.
+  </div>
+
+  <div class="result" id="result">
+    <div class="result-card">
+      <div class="result-head">
+        <div class="avatar" id="avatarInit">--</div>
+        <div class="who">
+          <div class="name" id="outNama">—</div>
+          <div class="kelas" id="outKelas">—</div>
+        </div>
+      </div>
+      <div class="fields">
+        <div class="field ic">
+          <div>
+            <div class="k">No. Kad Pengenalan</div>
+            <div class="v" id="outIC">—</div>
+          </div>
+        </div>
+
+        <div class="delima-block">
+          <div class="delima-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 22 8 12 22 2 8Z"/></svg>
+            BUTIRAN ID DELIMA
+          </div>
+          <div class="delima-field">
+            <div>
+              <div class="k">E-mel</div>
+              <div class="v" id="outEmail">—</div>
+            </div>
+            <button class="copy-btn" data-copy="email">Salin</button>
+          </div>
+          <div class="delima-field pw-row">
+            <div>
+              <div class="k">Kata Laluan</div>
+              <div class="v-wrap">
+                <div class="v" id="outPassword">••••••••</div>
+                <button class="toggle-btn" id="pwToggle" aria-label="Tunjuk kata laluan">
+                  <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <button class="copy-btn" data-copy="password">Salin</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>Data dalaman sekolah &middot; Sila rahsiakan kata laluan murid</footer>
+
+<script>
+let byIC = {};
+
+const icInput = document.getElementById('icInput');
+const searchBtn = document.getElementById('searchBtn');
+const statusHint = document.getElementById('statusHint');
+const resultEl = document.getElementById('result');
+const notFoundEl = document.getElementById('notFound');
+
+const outNama = document.getElementById('outNama');
+const outKelas = document.getElementById('outKelas');
+const outIC = document.getElementById('outIC');
+const outEmail = document.getElementById('outEmail');
+const outPassword = document.getElementById('outPassword');
+const avatarInit = document.getElementById('avatarInit');
+const pwToggle = document.getElementById('pwToggle');
+
+let currentPassword = '';
+let pwVisible = false;
+
+async function loadSheetData() {
+  // Gantikan URL di bawah dengan URL Web App Google Apps Script anda
+  const webAppUrl = 'https://script.google.com/macros/s/AKfycbz4ZjUZfweCBS99CMjyFOnjpHwnSMGHYMNcWclUpGg1qFITaWj9U-L9JT_tuA6sX25A/exec';
+
+  try {
+    const response = await fetch(webAppUrl);
+    if (!response.ok) throw new Error('Gagal memuat turun data.');
+    const studentsArray = await response.json();
+    
+    if (!Array.isArray(studentsArray) || studentsArray.length === 0) {
+      throw new Error('Data kosong atau tidak sah.');
+    }
+
+    for (let s of studentsArray) {
+      // Pastikan nama lajur Google Sheet anda sepadan (nama, email, ic, kelas, password)
+      const ic = s.ic ? s.ic.replace(/[\s-]/g,'') : '';
+      if (ic) {
+        byIC[ic] = {
+          nama: s.nama || '',
+          email: s.email || '',
+          ic: ic,
+          kelas: s.kelas || '',
+          password: s.password || ''
+        };
+      }
+    }
+
+    icInput.disabled = false;
+    searchBtn.disabled = false;
+    searchBtn.textContent = 'Cari';
+    statusHint.textContent = 'Boleh taip dengan atau tanpa sengkang ( - ). Tekan Enter untuk cari.';
+  } catch (error) {
+    console.error(error);
+    statusHint.textContent = 'Ralat: Gagal memuat data daripada pelayan. Sila cuba semula.';
+    statusHint.style.color = 'var(--danger)';
+  }
+}
+
+loadSheetData();
+
+function initials(name){
+  if(!name) return '--';
+  const parts = name.trim().split(/\s+/);
+  return (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+}
+
+function doSearch(){
+  const raw = icInput.value.trim().replace(/[\s-]/g,'');
+  notFoundEl.classList.remove('show');
+  resultEl.classList.remove('show');
+
+  if(!raw) return;
+
+  const student = byIC[raw];
+
+  if(!student){
+    notFoundEl.classList.add('show');
+    return;
+  }
+
+  outNama.textContent = student.nama || '—';
+  outKelas.textContent = student.kelas || '—';
+  outIC.textContent = student.ic || '—';
+  outEmail.textContent = student.email || '—';
+  currentPassword = student.password || '';
+  pwVisible = false;
+  outPassword.textContent = '•'.repeat(Math.max(currentPassword.length, 8));
+  avatarInit.textContent = initials(student.nama);
+
+  resultEl.classList.add('show');
+}
+
+searchBtn.addEventListener('click', doSearch);
+icInput.addEventListener('keydown', (e) => {
+  if(e.key === 'Enter') doSearch();
+});
+
+pwToggle.addEventListener('click', () => {
+  pwVisible = !pwVisible;
+  outPassword.textContent = pwVisible ? currentPassword : '•'.repeat(Math.max(currentPassword.length, 8));
+  pwToggle.setAttribute('aria-label', pwVisible ? 'Sembunyi kata laluan' : 'Tunjuk kata laluan');
+});
+
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const which = btn.getAttribute('data-copy');
+    const text = which === 'email' ? outEmail.textContent : currentPassword;
+    try{
+      await navigator.clipboard.writeText(text);
+      const original = btn.textContent;
+      btn.textContent = 'Disalin';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 1400);
+    }catch(err){
+      console.error('Copy failed', err);
+    }
+  });
+});
+</script>
+</body>
+</html>
