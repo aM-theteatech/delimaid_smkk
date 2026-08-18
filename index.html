@@ -625,7 +625,7 @@ function getDataFromSheet(sheet) {
 
 // Muat turun data dari Google Apps Script (Murid & Guru)
 async function loadSheetData() {
-  const webAppUrl = 'https://script.google.com/macros/s/AKfycbw3AGIcNVUWLZPLn_83bEAxACGvb0GeIeI0NsJr6oZXumYZrKD8RlsGx__6Ec8zHDFp/exec'; // Gantikan dengan URL Apps Script anda
+  const webAppUrl = 'https://script.google.com/macros/s/AKfycbyegRXFScgevSpPddhmwutHNpTOJkfYwF05I9qXWehoRvwnoFkwiRDwgka_GPPjdJAG/exec'; // Gantikan dengan URL Apps Script anda
 
   try {
     const response = await fetch(webAppUrl);
@@ -655,7 +655,7 @@ async function loadSheetData() {
       const pass = g.password ? g.password.trim() : '';
       if (uname) {
         byGuru[uname] = {
-          nama: g['nama guru'] || g.nama || g.username || 'Guru',
+          nama: g['Nama'] || g.nama || g.username || 'Guru',
           password: pass
         };
       }
