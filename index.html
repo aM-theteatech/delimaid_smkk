@@ -655,7 +655,7 @@ async function loadSheetData() {
       const pass = g.password ? g.password.trim() : '';
       if (uname) {
         byGuru[uname] = {
-          nama: g.nama || g.username || 'Guru',
+          nama: g['nama guru'] || g.nama || g.username || 'Guru',
           password: pass
         };
       }
